@@ -1,0 +1,144 @@
+{
+  "name": "Member registeration email",
+  "nodes": [
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "9419dba4-57b3-47af-b28a-eac582b7c1bf",
+              "leftValue": "={{ $json[\"Email Id\"] }}",
+              "rightValue": "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        224,
+        -112
+      ],
+      "id": "a079f489-1e03-4ef3-aba9-ac02d14b95b0",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json[\"Email Id\"]\n}}",
+        "subject": "=Thank u for Registered , Member Registration is Conform",
+        "emailType": "text",
+        "message": "=Hello {{ $json[\"Name\"] }},  Your registration has been successfully received.  Thank you for registering!  Regards, Registration Team",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        464,
+        -80
+      ],
+      "id": "dc0fe19b-5e86-4faa-ae74-ca63e7145138",
+      "name": "Send a message",
+      "webhookId": "f23d829e-96b8-4102-b6cf-9a988d84666c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "tlZlmLQm29muuzxm",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1XK9Z8hdJxDwHoP8_3EwfJahxa_aN5eu4cHTylZRds6I",
+          "mode": "list",
+          "cachedResultName": "Registeration data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1XK9Z8hdJxDwHoP8_3EwfJahxa_aN5eu4cHTylZRds6I/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 65817882,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1XK9Z8hdJxDwHoP8_3EwfJahxa_aN5eu4cHTylZRds6I/edit#gid=65817882"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        32,
+        -112
+      ],
+      "id": "7fee4045-b193-4980-a96c-406acaf098d6",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "WnRB4gKKGECgQt0m",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "e24929ba-e966-4c24-ac80-b16cd785f1eb",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "051da36c3bd3ac4e1f201023faaf10139e79df9ebbe95f3387d4dd120cdcb05b"
+  },
+  "nodeGroups": [],
+  "id": "rHlHvRI1ua1N8JdH",
+  "tags": []
+}
